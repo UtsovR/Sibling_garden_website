@@ -1,0 +1,241 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Sibling Garden School & Creche — design system
+ *
+ * Colours are taken from the school's real identity:
+ * pastel-pink uniform shirts + navy collars, with pastel
+ * rainbow accents inspired by the circular school logo.
+ * All colours are oklch tokens; components must only use
+ * semantic classes (bg-primary, text-foreground, bg-mint...).
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand pastels */
+  --color-pink: var(--pink);
+  --color-blush: var(--blush);
+  --color-navy: var(--navy);
+  --color-cream: var(--cream);
+  --color-sunshine: var(--sunshine);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-lavender: var(--lavender);
+  --color-whatsapp: var(--whatsapp);
+
+  --font-display: "Fredoka", "Baloo 2", sans-serif;
+  --font-body: "Nunito", sans-serif;
+
+  --shadow-soft: 0 10px 30px -12px oklch(0.31 0.04 260 / 0.18);
+  --shadow-lift: 0 16px 40px -14px oklch(0.31 0.04 260 / 0.25);
+  --shadow-sticker: 0 4px 0 0 oklch(0.31 0.04 260 / 0.08);
+
+  --animate-float-slow: floaty 7s ease-in-out infinite;
+  --animate-float-med: floaty 5s ease-in-out infinite;
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-wiggle: wiggle 4s ease-in-out infinite;
+  --animate-drift: drift 26s linear infinite;
+  --animate-bounce-soft: bounce-soft 2.4s ease-in-out infinite;
+}
+
+:root {
+  --radius: 1.25rem;
+  --background: oklch(0.985 0.012 85);          /* warm cream #FFFAF2 */
+  --foreground: oklch(0.31 0.04 260);           /* uniform navy #26344F */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.31 0.04 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.31 0.04 260);
+  --primary: oklch(0.85 0.07 350);              /* uniform pastel pink #F5B8CF */
+  --primary-foreground: oklch(0.31 0.04 260);
+  --secondary: oklch(0.97 0.015 350);           /* soft blush #FFF0F5 */
+  --secondary-foreground: oklch(0.31 0.04 260);
+  --muted: oklch(0.955 0.02 350);
+  --muted-foreground: oklch(0.52 0.035 260);
+  --accent: oklch(0.89 0.05 230);               /* soft sky #B9DFF5 */
+  --accent-foreground: oklch(0.31 0.04 260);
+  --destructive: oklch(0.62 0.19 25);
+  --destructive-foreground: oklch(0.98 0.01 90);
+  --border: oklch(0.9 0.04 350);
+  --input: oklch(0.9 0.04 350);
+  --ring: oklch(0.85 0.07 350);
+
+  --pink: oklch(0.85 0.07 350);
+  --blush: oklch(0.97 0.015 350);
+  --navy: oklch(0.31 0.04 260);
+  --cream: oklch(0.985 0.012 85);
+  --sunshine: oklch(0.92 0.115 95);             /* #FFE48A */
+  --mint: oklch(0.9 0.06 160);                  /* #BFE8CE */
+  --sky: oklch(0.89 0.05 230);                  /* #B9DFF5 */
+  --lavender: oklch(0.88 0.06 300);             /* #DCCAF5 */
+  --whatsapp: oklch(0.68 0.19 151);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  ::selection {
+    background: var(--pink);
+    color: var(--navy);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--sunshine);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Playful surfaces & decorations ---------- */
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+/* Scalloped (bunting-like) top or bottom edge */
+@utility scallop-top {
+  --scallop-size: 16px;
+  mask-image: radial-gradient(circle at 50% 0%, transparent 0 0, black 0);
+  mask-image:
+    radial-gradient(circle var(--scallop-size) at 50% calc(-1 * var(--scallop-size) / 2), transparent 98%, black 100%);
+}
+
+/* Soft cloud-shaped card */
+@utility cloud-card {
+  border-radius: 2.5rem 2.5rem 2.5rem 2.5rem;
+  position: relative;
+}
+
+/* Hand-drawn wavy underline for headings */
+@utility doodle-underline {
+  background-image: linear-gradient(90deg, transparent 0%, transparent 100%);
+  position: relative;
+}
+
+.doodle-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.18em;
+  height: 0.35em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 20 2 40 7 T 80 7 T 120 7 T 160 7 T 198 6' fill='none' stroke='%23F5B8CF' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Paper-like dotted texture */
+@utility paper-dots {
+  background-image: radial-gradient(oklch(0.85 0.07 350 / 0.25) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+/* Sticker-style card: rounded, white core, tiny navy offset shadow */
+@utility sticker {
+  background: var(--card);
+  border: 3px solid oklch(0.31 0.04 260 / 0.08);
+  box-shadow: var(--shadow-sticker);
+  border-radius: var(--radius-2xl);
+}
+
+@utility btn-lift {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-lift:hover {
+  transform: translateY(-3px) rotate(-1deg);
+  box-shadow: var(--shadow-lift);
+}
+
+.btn-lift:active {
+  transform: translateY(0px) scale(0.97);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes drift {
+  from { transform: translateX(-8vw); }
+  to { transform: translateX(108vw); }
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
